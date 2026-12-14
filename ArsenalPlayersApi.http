@@ -1,0 +1,42 @@
+@host = http://localhost:5555
+
+### Get All
+GET {{host}}/api/arsenalplayer
+
+
+### Get By Id
+GET {{host}}/api/arsenalplayer/a1
+
+
+### Create Arsenal Player
+POST {{host}}/api/arsenalplayer
+Content-Type: application/json
+
+{
+    "id": "a4",
+    "name": "Timber",
+    "country": "Neatherland",
+    "age": 25
+}
+
+### Get by country
+GET {{host}}/api/arsenalplayer/search?country=England
+
+
+### Get oldest
+GET {{host}}/api/arsenalplayer/oldest
+
+
+### Delete Player
+DELETE {{host}}/api/arsenalplayer/a7
+
+### Edit a player
+PUT {{host}}/api/arsenalplayer/a7
+Content-Type: application/json
+
+ {
+    "id": "a2",
+    "name": "Rice",
+    "country": "England",
+    "age": 27
+  }
