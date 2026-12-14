@@ -2,7 +2,7 @@ namespace ArsenalPlayerApi.Model;
 
 using System.ComponentModel.DataAnnotations;
 
-public class ArsenalPLayer
+public class ArsenalPlayer
 {
     [Required]
     public string Id { get; set; } = "";

@@ -11,10 +11,10 @@ public class ArsenalPlayerService
         _aresnalPlayerRepository = arsenalPlayerRepository;
     }
 
-    public IEnumerable<ArsenalPLayer> OfCountry(string country) =>
+    public IEnumerable<ArsenalPlayer> OfCountry(string country) =>
     _aresnalPlayerRepository.GetAll().Where(a => a.Country == country);
 
-    public ArsenalPLayer? Oldest() =>
+    public ArsenalPlayer? Oldest() =>
     _aresnalPlayerRepository.GetAll().OrderByDescending(a => a.Age).FirstOrDefault();
 
 

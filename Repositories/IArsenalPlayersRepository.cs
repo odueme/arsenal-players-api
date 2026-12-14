@@ -5,12 +5,12 @@ using ArsenalPlayerApi.Model;
 
 public interface IArsenalPlayerRepository
 {
-    List<ArsenalPLayer> GetAll();
-    ArsenalPLayer? GetById(string id);
-    void Add(ArsenalPLayer arsenalPLayer);
+    List<ArsenalPlayer> GetAll();
+    ArsenalPlayer? GetById(string id);
+    void Add(ArsenalPlayer arsenalPLayer);
 
 
     bool Delete(string id);
-    bool Edit(string id, ArsenalPLayer updated);
+    bool Edit(string id, ArsenalPlayer updated);
 
 }

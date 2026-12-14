@@ -18,41 +18,41 @@ public class ArsenalPlayerController : ControllerBase
         _arsenalPlayerService = arsenalPlayerService;
     }
     [HttpGet]
-    public ActionResult<List<ArsenalPLayer>> GetAll()
+    public ActionResult<List<ArsenalPlayer>> GetAll()
     {
         return Ok(_arsenalPlayerRepository.GetAll());
     }
 
     [HttpGet("{id}")]
-    public ActionResult<ArsenalPLayer> GetById(string id)
+    public ActionResult<ArsenalPlayer> GetById(string id)
     {
-        ArsenalPLayer? found = _arsenalPlayerRepository.GetById(id);
+        ArsenalPlayer? found = _arsenalPlayerRepository.GetById(id);
         if (found is null) return NotFound();
         return Ok(found);
     }
 
     [HttpPost]
-    public ActionResult<ArsenalPLayer> CreateArsenalPlayer(ArsenalPLayer arsenalPLayer)
+    public ActionResult<ArsenalPlayer> CreateArsenalPlayer(ArsenalPlayer arsenalPlayer)
     {
-        if (_arsenalPlayerRepository.GetById(arsenalPLayer.Id) is not null)
+        if (_arsenalPlayerRepository.GetById(arsenalPlayer.Id) is not null)
         {
-            return BadRequest($"Arsenal player with id {arsenalPLayer.Id} already exists");
+            return BadRequest($"Arsenal player with id {arsenalPlayer.Id} already exists");
         }
-        _arsenalPlayerRepository.Add(arsenalPLayer);
-        return CreatedAtAction(nameof(GetById), new { id = arsenalPLayer.Id }, arsenalPLayer);
+        _arsenalPlayerRepository.Add(arsenalPlayer);
+        return CreatedAtAction(nameof(GetById), new { id = arsenalPlayer.Id }, arsenalPlayer);
     }
 
     [HttpGet("search")]
-    public ActionResult<List<ArsenalPLayer>> OfCountry([FromQuery] string country)
+    public ActionResult<List<ArsenalPlayer>> OfCountry([FromQuery] string country)
     {
         return Ok(_arsenalPlayerService.OfCountry(country).ToList());
 
     }
 
     [HttpGet("oldest")]
-    public ActionResult<ArsenalPLayer> Oldest()
+    public ActionResult<ArsenalPlayer> Oldest()
     {
-        ArsenalPLayer? found = _arsenalPlayerService.Oldest();
+        ArsenalPlayer? found = _arsenalPlayerService.Oldest();
         if (found is null)
         {
             return NotFound();
@@ -69,7 +69,7 @@ public class ArsenalPlayerController : ControllerBase
     }
 
     [HttpPut("{id}")]
-    public IActionResult Edit(string id, ArsenalPLayer updated)
+    public IActionResult Edit(string id, ArsenalPlayer updated)
     {
         if (!_arsenalPlayerRepository.Edit(id, updated)) return NotFound();
         return NoContent();
