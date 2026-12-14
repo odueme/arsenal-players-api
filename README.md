@@ -56,3 +56,4 @@ in the repository.
 - Authentication
 - Pagination on the list endpoint
 - Unit tests against a fake repository
+- Push filtering into the database query rather than filtering in memory
