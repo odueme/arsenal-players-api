@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 #nullable disable
 
-namespace ArsenalPlayersApi.Migrations;
+namespace ArsenalPlayerApi.Migrations;
 
 [DbContext(typeof(ArsenalDbContext))]
 partial class ArsenalDbContextModelSnapshot : ModelSnapshot

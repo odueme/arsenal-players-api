@@ -3,7 +3,7 @@ using ArsenalPlayersApi.Data;
 using ArsenalPlayerApi.Model;
 using ArsenalPlayerApi.Repositories;
 
-namespace ArsenalPlayersApi.Repositories;
+namespace ArsenalPlayerApi.Repositories;
 
 public class SqliteArsenalPlayerRepository : IArsenalPlayerRepository
 {
