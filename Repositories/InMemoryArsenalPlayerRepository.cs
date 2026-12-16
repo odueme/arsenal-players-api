@@ -37,7 +37,7 @@ public class InMemoryArsenalPlayerRepository : IArsenalPlayerRepository
         {
             return false;
         }
-
+        existing.Id = updated.Id;
         existing.Name = updated.Name;
         existing.Age = updated.Age;
         existing.Country = updated.Country;
