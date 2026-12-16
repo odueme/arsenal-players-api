@@ -1,8 +1,9 @@
 
-namespace ArsenalPlayerApi.Services;
+namespace ArsenalPlayerApi.Controllers;
 
 using ArsenalPlayerApi.Model;
 using ArsenalPlayerApi.Repositories;
+using ArsenalPlayerApi.Services;
 using Microsoft.AspNetCore.Mvc;
 
 [ApiController]
