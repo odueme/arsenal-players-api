@@ -1,9 +1,9 @@
-using System.Runtime.Intrinsics.Arm;
+
 using ArsenalPlayerApi.Repositories;
 using ArsenalPlayerApi.Services;
 using Microsoft.EntityFrameworkCore;
 using ArsenalPlayersApi.Data;
-using ArsenalPlayersApi.Repositories;
+using ArsenalPlayerApi.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
