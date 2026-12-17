@@ -1,0 +1,21 @@
+@host = http://localhost:5555
+
+### Get all
+GET {{host}}/api/animals
+
+### Create one
+POST {{host}}/api/animals
+Content-Type: application/json
+
+{
+  "id": "a7",
+  "species": "dog",
+  "name": "bear",
+  "age": 8
+}
+
+### Get all again
+GET {{host}}/api/animals
+
+### Delete one
+DELETE {{host}}/api/animals/a7

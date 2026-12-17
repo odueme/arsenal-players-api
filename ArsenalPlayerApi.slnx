@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/ArsenalPlayersApi/">
+    <Project Path="ArsenalPlayersApi/ArsenalPlayerApi.csproj" />
+  </Folder>
+  <Project Path="ArsenalPlayerApi.Tests/ArsenalPlayerApi.Tests.csproj" />
+</Solution>

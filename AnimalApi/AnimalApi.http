@@ -1,0 +1,11 @@
+@AnimalApi_HostAddress = http://localhost:5244
+
+GET {{AnimalApi_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{AnimalApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
