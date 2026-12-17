@@ -1,7 +1,7 @@
 # Arsenal Players API
 
 A REST API for managing Arsenal squad data, built to learn ASP.NET Core and
-Entity Framework Core — from data model through to HTTP endpoint, with a
+Entity Framework Core from data model through to HTTP endpoint, with a
 layered architecture and unit tests.
 
 ## Tech stack
