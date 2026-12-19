@@ -37,7 +37,7 @@ app.MapOpenApi();
 app.MapScalarApiReference(options => options.WithTitle("Arsenal Players API"));
 
 // Anyone landing on the bare URL gets the docs
-app.MapGet("/", () => Results.Redirect("/scalar/v1")).ExcludeFromDescription();
+app.MapGet("/", () => Results.Redirect("/scalar")).ExcludeFromDescription();
 
 if (app.Environment.IsDevelopment())
 {
