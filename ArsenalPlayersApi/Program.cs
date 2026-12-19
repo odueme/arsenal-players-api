@@ -1,16 +1,13 @@
-
+using ArsenalPlayerApi.Model;
 using ArsenalPlayerApi.Repositories;
 using ArsenalPlayerApi.Services;
-using Microsoft.EntityFrameworkCore;
 using ArsenalPlayersApi.Data;
-using ArsenalPlayerApi.Repositories;
-using ArsenalPlayerApi.Model;
+using Microsoft.EntityFrameworkCore;
+using Scalar.AspNetCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 builder.Services.AddScoped<IArsenalPlayerRepository, SqliteArsenalPlayerRepository>();
 builder.Services.AddScoped<ArsenalPlayerService>();
@@ -35,16 +32,19 @@ using (var scope = app.Services.CreateScope())
     }
 }
 
-// Configure the HTTP request pipeline.
+// API docs, in every environment — this is a portfolio project, the docs are the point
+app.MapOpenApi();
+app.MapScalarApiReference(options => options.WithTitle("Arsenal Players API"));
+
+// Anyone landing on the bare URL gets the docs
+app.MapGet("/", () => Results.Redirect("/scalar/v1")).ExcludeFromDescription();
+
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
+    app.UseHttpsRedirection();
 }
 
-app.UseHttpsRedirection();
-
 app.UseAuthorization();
-
 app.MapControllers();
 
 app.Run();
